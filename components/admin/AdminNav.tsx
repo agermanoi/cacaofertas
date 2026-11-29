@@ -9,6 +9,7 @@ const TABS = [
   { href: "/admin/datas", label: "Datas", match: (p: string) => p.startsWith("/admin/datas") },
   { href: "/admin/avisos", label: "Avisos", match: (p: string) => p.startsWith("/admin/avisos") },
   { href: "/admin/cupons", label: "Cupons", match: (p: string) => p.startsWith("/admin/cupons") },
+  { href: "/admin/anuncios", label: "Anúncios", match: (p: string) => p.startsWith("/admin/anuncios") },
   { href: "/admin/configuracoes", label: "Configurações", match: (p: string) => p.startsWith("/admin/configuracoes") },
   { href: "/admin/social", label: "Redes sociais", match: (p: string) => p.startsWith("/admin/social") },
   { href: "/admin/mensagens", label: "Mensagens", match: (p: string) => p.startsWith("/admin/mensagens") },

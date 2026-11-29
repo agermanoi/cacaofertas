@@ -66,10 +66,6 @@ export async function saveSettings(formData: FormData) {
     if (raw(formData, k).length > SCRIPT_MAX) back({ erro: `Um dos campos de script passa de ${SCRIPT_MAX} caracteres.` });
   }
 
-  if (formData.get("gam_enabled") === "on" && text(formData, "gam_mode") !== "parceiro") {
-    if (!/^\d{3,20}$/.test(text(formData, "gam_network"))) back({ erro: "O código da rede do GAM deve ter só números (ex.: 21234567890)." });
-  }
-
   const email = text(formData, "contact_email");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) back({ erro: "O e-mail de contato não parece válido." });
 
@@ -107,16 +103,9 @@ export async function saveSettings(formData: FormData) {
       bodyStart: raw(formData, "scripts_bodyStart"),
       bodyEnd: raw(formData, "scripts_bodyEnd"),
     },
-    gam: {
-      enabled: formData.get("gam_enabled") === "on",
-      mode: text(formData, "gam_mode") === "parceiro" ? "parceiro" : "gam",
-      networkCode: text(formData, "gam_network"),
-      parentAdUnit: text(formData, "gam_parent"),
-      childUnits: formData.get("gam_child") === "on",
-      lazyLoad: formData.get("gam_lazy") === "on",
-      refreshSeconds: Number(text(formData, "gam_refresh") || 0),
-    },
-    adsTxt: raw(formData, "ads_txt"),
+    // anúncios e ads.txt ficam na aba Anúncios (/admin/anuncios)
+    gam: current.gam,
+    adsTxt: current.adsTxt,
     countdown: {
       enabled: formData.get("cd_enabled") === "on",
       auto: formData.get("cd_auto") === "on",
@@ -143,7 +132,6 @@ export async function saveSettings(formData: FormData) {
   if (error) back({ erro: `Não foi possível salvar: ${error.message}` });
 
   revalidatePath("/", "layout");
-  revalidatePath("/ads.txt");
   back({ ok: "Configurações salvas. O site já está usando os novos valores." });
 }
 

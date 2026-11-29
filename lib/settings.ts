@@ -68,6 +68,8 @@ export interface SiteSettings {
     lazyLoad: boolean;
     /** Segundos entre refreshes de um anúncio visível (0 = sem refresh; mínimo 30) */
     refreshSeconds: number;
+    /** Script do parceiro (modo parceiro), colocado no <head> de todas as páginas públicas. */
+    partnerScript: string;
   };
   /** Conteúdo do /ads.txt (vendedores autorizados de mídia). */
   adsTxt: string;
@@ -116,7 +118,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   contact: { email: "", whatsapp: "", instagram: "", facebook: "", tiktok: "", telegram: "", whatsappChannel: "" },
   analytics: { gaId: "", gtmId: "", adsId: "", adsClickLabel: "" },
   scripts: { head: "", bodyStart: "", bodyEnd: "" },
-  gam: { enabled: false, mode: "gam", networkCode: "", parentAdUnit: "", childUnits: false, lazyLoad: true, refreshSeconds: 30 },
+  gam: { enabled: false, mode: "gam", networkCode: "", parentAdUnit: "", childUnits: false, lazyLoad: true, refreshSeconds: 30, partnerScript: "" },
   adsTxt: "",
   countdown: {
     enabled: true,
@@ -203,6 +205,7 @@ export function mergeSettings(raw: unknown): SiteSettings {
         childUnits: Boolean(g.childUnits) || !parentAdUnit,
         lazyLoad: g.lazyLoad === undefined ? true : Boolean(g.lazyLoad),
         refreshSeconds: !Number.isFinite(rs) || rs <= 0 ? 0 : Math.max(30, Math.min(600, Math.round(rs))),
+        partnerScript: opt(g.partnerScript).slice(0, SCRIPT_MAX),
       };
     })(),
     adsTxt: opt(r.adsTxt).slice(0, 50000),
