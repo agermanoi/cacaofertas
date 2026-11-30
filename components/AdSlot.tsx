@@ -14,8 +14,9 @@ export type { AdFormat } from "@/lib/ad-formats";
  * (classe ads-off no body), sem deixar buracos na página.
  *
  * Modo "parceiro" (window.__coAdsPartner): o site só cria o <div id="ad-<posição>"> e um script de
- * terceiros (ex.: TagLovers) o preenche. Se nada for colocado no espaço em 10 s, ele se esconde
- * (classe ad-empty) e volta a aparecer quando o parceiro preencher.
+ * terceiros (ex.: TagLovers) o preenche. O espaço só se esconde (classe ad-empty) se ficar 10 s
+ * na tela sem anúncio — escondido antes de aparecer, o lazy load do parceiro nunca dispararia —
+ * e volta a aparecer quando o parceiro preencher.
  *
  * - Altura mínima reservada para não causar CLS.
  * - Lazy load nativo do GPT.
@@ -116,11 +117,29 @@ export function AdSlot({ id, format, className }: { id: string; format: AdFormat
     const box = el.closest(".ad");
     const filled = () => Array.from(el.children).some((c) => !c.classList.contains("ad-debug-info"));
     const update = () => box?.classList.toggle("ad-empty", !filled());
-    const obs = new MutationObserver(update);
+    const obs = new MutationObserver(() => {
+      if (filled()) box?.classList.remove("ad-empty");
+    });
     obs.observe(el, { childList: true, subtree: true });
-    const timer = window.setTimeout(update, 10_000);
+    // conta os 10 s a partir de quando o espaço aparece na tela
+    let timer = 0;
+    const io =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting) && !timer) {
+                timer = window.setTimeout(update, 10_000);
+                io?.disconnect();
+              }
+            },
+            { rootMargin: "0px" }
+          )
+        : null;
+    if (io) io.observe(el);
+    else timer = window.setTimeout(update, 10_000);
     return () => {
       obs.disconnect();
+      io?.disconnect();
       window.clearTimeout(timer);
     };
   }, [elId, path]);

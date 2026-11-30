@@ -99,7 +99,6 @@ export function HeadInjections({ s }: { s: SiteSettings }) {
         />
       ) : null}
       {headElements(s.scripts.head, "head")}
-      {s.gam.enabled && s.gam.mode === "parceiro" ? headElements(s.gam.partnerScript, "ads") : null}
     </>
   );
 }

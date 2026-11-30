@@ -6,6 +6,7 @@ import Link from "next/link";
 import { countdownText, cssVars, getSettings } from "@/lib/settings";
 import { countdownEvent, countdownLabel, getPublicEvents, navEvent } from "@/lib/events";
 import { ClickTracker } from "@/components/ClickTracker";
+import { PartnerAds } from "@/components/PartnerAds";
 import { BodyEndInjections, BodyStartInjections, HeadInjections } from "@/components/Injected";
 import { PageTracker } from "@/components/PageTracker";
 import "@fontsource-variable/nunito";
@@ -279,6 +280,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </footer>
         <ClickTracker />
+        {s.gam.enabled && s.gam.mode === "parceiro" ? <PartnerAds html={s.gam.partnerScript} /> : null}
         <BodyEndInjections s={s} />
         <PageTracker />
       <CookieConsent />
