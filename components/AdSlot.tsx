@@ -148,7 +148,8 @@ export function AdSlot({ id, format, className }: { id: string; format: AdFormat
     const cfg = window.__coAds;
     if (!cfg || !ref.current) return;
     const w = window;
-    w.googletag = w.googletag || { cmd: [] };
+    w.googletag = w.googletag || {};
+    w.googletag.cmd = w.googletag.cmd || [];
     ensureListeners(cfg);
 
     let slot: any = null;

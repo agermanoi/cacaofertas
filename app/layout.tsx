@@ -47,7 +47,7 @@ function gptInit(g: { networkCode: string; parentAdUnit: string; childUnits: boo
   const cfg = JSON.stringify({ network: g.networkCode, parent: g.parentAdUnit, child: g.childUnits, lazy: g.lazyLoad, refresh: g.refreshSeconds });
   const lazy = g.lazyLoad ? "{fetchMarginPercent:150,renderMarginPercent:50,mobileScaling:2}" : "false";
   // API nova (setConfig) com reserva para a antiga
-  return `(function(){if(location.pathname.indexOf('/admin')===0)return;window.__coAds=${cfg};window.googletag=window.googletag||{cmd:[]};googletag.cmd.push(function(){var p=googletag.pubads();if(typeof googletag.setConfig==='function'){googletag.setConfig({lazyLoad:${lazy},centering:true,targeting:{site:'cacaofertas'}});}else{${
+  return `(function(){if(location.pathname.indexOf('/admin')===0)return;window.__coAds=${cfg};window.googletag=window.googletag||{};window.googletag.cmd=window.googletag.cmd||[];googletag.cmd.push(function(){var p=googletag.pubads();if(typeof googletag.setConfig==='function'){googletag.setConfig({lazyLoad:${lazy},centering:true,targeting:{site:'cacaofertas'}});}else{${
     g.lazyLoad ? "p.enableLazyLoad({fetchMarginPercent:150,renderMarginPercent:50,mobileScaling:2});" : ""
   }p.setCentering(true);p.setTargeting('site','cacaofertas');}googletag.enableServices();});})();`;
 }
@@ -65,6 +65,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pt-BR">
       <head>
+        {/* Fila do GPT antes de tudo: o gtag.js do Analytics pode criar window.googletag sem "cmd",
+            e aí googletag.cmd.push quebra (anúncios da TagLovers/GAM não montam). */}
+        <script dangerouslySetInnerHTML={{ __html: "window.googletag=window.googletag||{};window.googletag.cmd=window.googletag.cmd||[];" }} />
         <style dangerouslySetInnerHTML={{ __html: cssVars(s) }} />
         <HeadInjections s={s} />
         {s.gam.enabled && s.gam.mode === "gam" ? (
