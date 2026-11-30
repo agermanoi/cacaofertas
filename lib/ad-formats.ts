@@ -59,6 +59,15 @@ export const POSITIONS: { id: string; format: AdFormat; where: string }[] = [
   { id: "cupons-topo", format: "leaderboard", where: "Cupons, abaixo dos destaques" },
   { id: "cupons-meio", format: "infeed", where: "Cupons, no meio das lojas" },
   { id: "conteudo-meio", format: "retangulo", where: "Página “Como funciona”" },
+  { id: "data-topo", format: "leaderboard", where: "Datas (/datas/…: Black Friday, Cyber Monday…), abaixo do título" },
+  { id: "data-meio", format: "infeed", where: "Datas, antes dos cupons" },
+  { id: "data-rodape", format: "rodape", where: "Datas, depois das perguntas frequentes" },
+  { id: "hoje-topo", format: "leaderboard", where: "Ofertas de hoje (/hoje), abaixo do título" },
+  { id: "hoje-lista", format: "infeed", where: "Ofertas de hoje, depois do 6º produto" },
+  { id: "hoje-rodape", format: "rodape", where: "Ofertas de hoje, antes do rodapé" },
+  { id: "loja-topo", format: "leaderboard", where: "Página da loja (/loja/…), abaixo dos números" },
+  { id: "loja-rodape", format: "rodape", where: "Página da loja, antes das perguntas frequentes" },
+  { id: "indice-rodape", format: "rodape", where: "Índices: calendário (/datas), guias (/precos) e lojas (/lojas), depois da lista" },
 ];
 
 export function sizesLabel(list: AdSize[]): string {

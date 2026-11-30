@@ -11,6 +11,7 @@ import { money } from "@/lib/format";
 import { CouponCard } from "@/components/CouponCard";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import { imgProps } from "@/lib/img";
+import { AdSlot } from "@/components/AdSlot";
 
 export const revalidate = 900;
 
@@ -118,6 +119,8 @@ export default async function EventPage({ params }: Props) {
         {e.intro ? <p>{e.intro}</p> : null}
       </header>
 
+      <AdSlot id="data-topo" format="leaderboard" />
+
       {days <= 0 ? (
         <section className="event-section" aria-labelledby="reais">
           <h2 id="reais">{days === 0 ? "Descontos de verdade hoje" : `Descontos de verdade n${e.article === "a" ? "a" : "o"} ${e.name}`}</h2>
@@ -199,6 +202,8 @@ export default async function EventPage({ params }: Props) {
         </section>
       )}
 
+      <AdSlot id="data-meio" format="infeed" />
+
       <section className="event-section" aria-labelledby="cupons-data">
         <h2 id="cupons-data">Cupons {eventCoupons.length ? `d${e.article === "a" ? "a" : "o"} ${e.name}` : "em destaque"}</h2>
         {!eventCoupons.length ? (
@@ -240,6 +245,8 @@ export default async function EventPage({ params }: Props) {
           ))}
         </dl>
       </section>
+
+      <AdSlot id="data-rodape" format="rodape" />
 
       <p className="note">
         Alguns links são de afiliado: se você comprar por eles, a loja nos paga uma comissão e o preço para você não muda.

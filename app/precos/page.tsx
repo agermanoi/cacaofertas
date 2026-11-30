@@ -4,6 +4,7 @@ import { getOverview } from "@/lib/data";
 import { guideItems, liveGuides } from "@/lib/guides";
 import { breadcrumbLd } from "@/lib/seo";
 import { money } from "@/lib/format";
+import { AdSlot } from "@/components/AdSlot";
 
 export const revalidate = 3600;
 
@@ -41,6 +42,7 @@ export default async function GuidesIndex() {
           );
         })}
       </ul>
+      <AdSlot id="indice-rodape" format="rodape" />
     </div>
   );
 }

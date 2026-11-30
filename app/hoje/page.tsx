@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { getOverview } from "@/lib/data";
 import { isInflated, verdictFor } from "@/lib/verdict";
 import { expiresLabel, getCoupons, type Coupon } from "@/lib/coupons";
@@ -12,6 +13,7 @@ import { TelegramCta } from "@/components/TelegramCta";
 import { PriceTag } from "@/components/PriceTag";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import { imgProps } from "@/lib/img";
+import { AdSlot } from "@/components/AdSlot";
 
 export const revalidate = 600;
 
@@ -122,6 +124,8 @@ export default async function Hoje() {
         <TelegramCta channel={s.contact.telegram} whatsapp={s.contact.whatsappChannel} />
       </header>
 
+      <AdSlot id="hoje-topo" format="leaderboard" />
+
       {posted.length ? (
         <section className="today-posted" aria-labelledby="nas-redes">
           <h2 id="nas-redes">Acabou de sair no Instagram</h2>
@@ -163,7 +167,13 @@ export default async function Hoje() {
       {posted.length ? <h2 className="today-more">Mais ofertas de hoje</h2> : null}
       <ol className="today-list">
         {list.map(({ p, v }, i) => (
-          <li key={p.id}>
+          <Fragment key={p.id}>
+          {i === 6 ? (
+            <li className="today-ad">
+              <AdSlot id="hoje-lista" format="infeed" />
+            </li>
+          ) : null}
+          <li>
             <Link href={`/produto/${p.slug}`} className="today-card">
               <span className="today-rank">{i + 1}</span>
               <span className="today-img">
@@ -183,6 +193,7 @@ export default async function Hoje() {
               </span>
             </Link>
           </li>
+          </Fragment>
         ))}
       </ol>
 
@@ -212,6 +223,8 @@ export default async function Hoje() {
           </Link>
         ))}
       </nav>
+
+      <AdSlot id="hoje-rodape" format="rodape" />
 
       <p className="note">
         Alguns links são de afiliado: se você comprar por eles, a loja nos paga uma comissão e o preço para você não muda.

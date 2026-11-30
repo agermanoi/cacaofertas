@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { daysBetween, getPublicEvents, todayBR } from "@/lib/events";
+import { AdSlot } from "@/components/AdSlot";
 
 export const revalidate = 3600;
 
@@ -45,6 +46,7 @@ export default async function Datas() {
       ) : (
         <p className="empty">Nenhuma data cadastrada.</p>
       )}
+      <AdSlot id="indice-rodape" format="rodape" />
     </article>
   );
 }

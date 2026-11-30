@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { STORES, getStoreReport, storeBySlug, storeTexts } from "@/lib/stores";
 import { breadcrumbLd, faqLd } from "@/lib/seo";
 import { money } from "@/lib/format";
+import { AdSlot } from "@/components/AdSlot";
 
 export const revalidate = 3600;
 
@@ -55,6 +56,8 @@ export default async function StorePage({ params }: Props) {
             <div><strong>{r.compared ? `${Math.round((r.wins / r.compared) * 100)}%` : "–"}</strong><span>das comparações com o menor preço ({r.days} dias)</span></div>
             <div><strong>{r.cheapest.length}</strong><span>produtos em que {s.art === "a" ? "está a mais barata" : "está o mais barato"} hoje</span></div>
           </div>
+
+          <AdSlot id="loja-topo" format="leaderboard" />
 
           <section aria-labelledby="resumo">
             <h2 id="resumo">O que os números mostram</h2>
@@ -114,6 +117,8 @@ export default async function StorePage({ params }: Props) {
               <p className="hint">Preços da última leitura. Podem mudar a qualquer momento: confira na loja antes de comprar.</p>
             </section>
           ) : null}
+
+          <AdSlot id="loja-rodape" format="rodape" />
 
           {texts.faq.length ? (
             <section aria-labelledby="perguntas" className="faq">

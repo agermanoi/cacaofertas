@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { STORES, getStoreReport } from "@/lib/stores";
 import { breadcrumbLd } from "@/lib/seo";
+import { AdSlot } from "@/components/AdSlot";
 
 export const revalidate = 3600;
 
@@ -41,6 +42,7 @@ export default async function Lojas() {
           </li>
         ))}
       </ul>
+      <AdSlot id="indice-rodape" format="rodape" />
     </div>
   );
 }
