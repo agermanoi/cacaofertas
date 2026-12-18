@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const info = categoryInfo(data.name);
   const year = new Date().getFullYear();
   return {
-    title: `${info.title} ${year}: histórico de preços`,
+    title: `${info.title}: menor preço de hoje e histórico (${year})`,
     description: `${data.products.length} produtos de ${data.name.toLowerCase()} com menor preço de hoje, histórico e veredito de desconto real.`,
     alternates: { canonical: `/categoria/${slug}` },
   };
@@ -89,7 +89,7 @@ export default async function CategoryPage({ params }: Params) {
         <Link href="/">Todos os produtos</Link> <span aria-hidden="true">/</span> {name}
       </nav>
       <header className="category-hero">
-        <h1>{info.title}</h1>
+        <h1>{info.title}: menor preço de hoje</h1>
         <p className="lede">{info.intro}</p>
         <p className="category-facts">
           {products.length} produtos acompanhados

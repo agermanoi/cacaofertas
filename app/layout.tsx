@@ -20,8 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const customIcon = !s.iconUrl.startsWith("/brand/");
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${s.siteName}: histórico de preços para a Black Friday`, template: `%s | ${s.siteName}` },
-    description: `${s.tagline} Histórico de preços e menor preço atual dos produtos mais buscados na Black Friday.`,
+    title: { default: `${s.siteName}: histórico de preços e menor preço de hoje`, template: `%s | ${s.siteName}` },
+    description: `${s.tagline} Histórico de preços e menor preço de hoje dos produtos mais buscados, para saber se o desconto é de verdade.`,
     openGraph: { siteName: s.siteName, locale: "pt_BR", type: "website" },
     alternates: { canonical: "/" },
     // Ícone enviado pelo painel substitui o padrão (app/icon.png e app/apple-icon.png)

@@ -12,7 +12,7 @@ interface CategoryInfo {
 
 const INFO: Record<string, CategoryInfo> = {
   Smartphones: {
-    title: "Celulares na Black Friday",
+    title: "Celulares",
     intro:
       "iPhone, Galaxy, Motorola e Xiaomi com o menor preço de hoje e o histórico de cada um. Celular é o produto em que mais aparece o falso desconto: o preço sobe em outubro para “cair” em novembro. O gráfico mostra se a queda é real.",
     tips: [
@@ -22,7 +22,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   TVs: {
-    title: "Smart TVs na Black Friday",
+    title: "Smart TVs",
     intro:
       "Smart TVs 4K, QLED e OLED de Samsung, LG e TCL com o menor preço de hoje e o histórico. TV é campeã de desconto real na Black Friday, mas também de preço inflado em outubro: veja a média de 30 dias antes de comprar.",
     tips: [
@@ -32,7 +32,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   Informática: {
-    title: "Notebooks e informática na Black Friday",
+    title: "Notebooks e informática",
     intro:
       "Notebooks, MacBook, monitores, SSD, periféricos e impressoras com o menor preço de hoje e o histórico de cada um. Em notebook, a mesma linha tem várias configurações: o filtro de cada produto acompanha uma configuração específica.",
     tips: [
@@ -42,7 +42,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   Tablets: {
-    title: "Tablets na Black Friday",
+    title: "Tablets",
     intro:
       "iPad, Galaxy Tab e Redmi Pad com o menor preço de hoje e o histórico. Tablets costumam ter descontos reais na Black Friday, principalmente nas versões só Wi-Fi.",
     tips: [
@@ -51,7 +51,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   Games: {
-    title: "Consoles e games na Black Friday",
+    title: "Consoles e games",
     intro:
       "PlayStation 5, Xbox, Nintendo Switch, controles e VR com o menor preço de hoje e o histórico. Console tem pouca variação de preço no ano, então qualquer queda abaixo da média é sinal de boa compra.",
     tips: [
@@ -60,7 +60,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   "Áudio e Wearables": {
-    title: "Fones, caixas de som e smartwatches na Black Friday",
+    title: "Fones, caixas de som e smartwatches",
     intro:
       "AirPods, JBL, Galaxy Buds, Apple Watch e Galaxy Watch com o menor preço de hoje e o histórico. É uma categoria com muita variação de preço entre lojas no mesmo dia.",
     tips: [
@@ -69,7 +69,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   "Casa inteligente": {
-    title: "Echo, Kindle e Fire TV na Black Friday",
+    title: "Echo, Kindle e Fire TV",
     intro:
       "Echo Dot, Echo Show, Kindle e Fire TV Stick com o menor preço de hoje e o histórico. Os dispositivos da Amazon costumam bater o menor preço do ano na Black Friday.",
     tips: [
@@ -77,13 +77,13 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   Eletroportáteis: {
-    title: "Air fryers, cafeteiras e eletroportáteis na Black Friday",
+    title: "Air fryers, cafeteiras e eletroportáteis",
     intro:
       "Air fryers, cafeteiras e robôs aspiradores com o menor preço de hoje e o histórico. Muitos modelos têm versão 110 V e 220 V com preços diferentes.",
     tips: ["Confira a voltagem no anúncio antes de comprar.", "Em cafeteiras de cápsula, considere o preço das cápsulas no uso do dia a dia."],
   },
   "Beleza e cuidados pessoais": {
-    title: "Secadores, escovas e barbeadores na Black Friday",
+    title: "Secadores, escovas e barbeadores",
     intro:
       "Secadores, escovas secadoras, pranchas, barbeadores e aparadores com o menor preço de hoje e o histórico. Nesta categoria há muito anúncio de kit, refil e peça avulsa: os filtros de cada produto acompanham só o aparelho.",
     tips: [
@@ -93,7 +93,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   "Ventiladores e climatização": {
-    title: "Ventiladores, climatizadores e ar-condicionado na Black Friday",
+    title: "Ventiladores, climatizadores e ar-condicionado",
     intro:
       "Ventiladores, climatizadores e ar-condicionado com o menor preço de hoje e o histórico. Com o calor, o preço desses itens costuma subir de novembro a fevereiro: a Black Friday é uma boa hora para comprar.",
     tips: [
@@ -103,7 +103,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   Ferramentas: {
-    title: "Parafusadeiras e lavadoras de alta pressão na Black Friday",
+    title: "Parafusadeiras e lavadoras de alta pressão",
     intro:
       "Parafusadeiras, furadeiras e lavadoras de alta pressão com o menor preço de hoje e o histórico. O mesmo modelo é vendido em kits com 1 ou 2 baterias e acessórios: o preço muda bastante entre eles.",
     tips: [
@@ -113,7 +113,7 @@ const INFO: Record<string, CategoryInfo> = {
     ],
   },
   Eletrodomésticos: {
-    title: "Eletrodomésticos na Black Friday",
+    title: "Eletrodomésticos",
     intro:
       "Ar-condicionado e outros eletrodomésticos com o menor preço de hoje e o histórico. Itens grandes costumam ter frete alto: compare o preço final com frete.",
     tips: ["Confira voltagem, frete e se a instalação está inclusa."],
@@ -127,7 +127,7 @@ export function categorySlug(name: string): string {
 export function categoryInfo(name: string): CategoryInfo {
   return (
     INFO[name] || {
-      title: `${name} na Black Friday`,
+      title: name,
       intro: `${name} com o menor preço de hoje e o histórico de cada produto, para você saber se o desconto é de verdade.`,
       tips: [],
     }

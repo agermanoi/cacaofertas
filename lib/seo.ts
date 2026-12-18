@@ -69,14 +69,14 @@ export function productFaq(
   });
 
   const wait: Record<string, string> = {
-    record: "O preço de hoje já é o menor que vimos. Datas como a Black Friday podem trazer quedas, mas não há garantia de que fique mais barato.",
-    below: "O preço de hoje já está abaixo da média. Pode cair mais em datas como a Black Friday, mas muitas lojas sobem o preço antes; acompanhe o histórico nesta página.",
+    record: "O preço de hoje já é o menor que vimos. Datas de promoção podem trazer novas quedas, mas não há garantia de que fique mais barato.",
+    below: "O preço de hoje já está abaixo da média. Pode cair mais em datas de promoção, mas muitas lojas sobem o preço antes; acompanhe o histórico nesta página.",
     above: "Vale esperar: o preço está acima da média recente e costuma voltar ao normal.",
     fake: "O desconto anunciado não é real. Se não tiver pressa, espere uma queda de verdade no histórico.",
     half: "O desconto anunciado não é real. Se não tiver pressa, espere uma queda de verdade no histórico.",
   };
   out.push({
-    q: `Vale esperar a Black Friday para comprar ${p.name}?`,
+    q: `Vale a pena comprar ${p.name} agora ou esperar uma promoção?`,
     a: wait[v.kind] || "Hoje está no preço de sempre. Se não tiver pressa, acompanhe o histórico: uma queda real aparece aqui no mesmo dia.",
   });
   return out;

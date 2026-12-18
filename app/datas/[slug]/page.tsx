@@ -8,6 +8,7 @@ import { getCoupons, expiresLabel } from "@/lib/coupons";
 import { verdictFor, isInflated } from "@/lib/verdict";
 import { daysBetween, eventDeals, getPublicEvents, mentionsEvent, todayBR, type EventRow } from "@/lib/events";
 import { money } from "@/lib/format";
+import { GUIDES } from "@/lib/guides";
 import { CouponCard } from "@/components/CouponCard";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import { imgProps } from "@/lib/img";
@@ -201,6 +202,27 @@ export default async function EventPage({ params }: Props) {
           </table>
         </section>
       )}
+
+      {(() => {
+        // guias ligados à data (ex.: "presente-de-natal-ate-300" na página do Natal)
+        const today = todayBR();
+        const guides = GUIDES.filter((g) => g.slug.includes(e.slug) && (!g.until || g.until >= today));
+        return guides.length ? (
+          <section className="event-section" aria-labelledby="guias-data">
+            <h2 id="guias-data">Guias para {e.article === "a" ? "a" : "o"} {e.name}</h2>
+            <ul className="guide-list">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/precos/${g.slug}`}>
+                    <strong>{g.title}</strong>
+                    <span>{g.intro.split(". ")[0]}.</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null;
+      })()}
 
       <AdSlot id="data-meio" format="infeed" />
 

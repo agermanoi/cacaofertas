@@ -73,7 +73,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               </div>
             </div>
           ) : (
-            <div style={{ display: "flex", fontSize: 36, fontWeight: 900 }}>Acompanhe o preço até a Black Friday</div>
+            <div style={{ display: "flex", fontSize: 36, fontWeight: 900 }}>Veja o histórico antes de comprar</div>
           )}
 
           <div

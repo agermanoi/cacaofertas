@@ -96,7 +96,7 @@ export default async function GuidePage({ params }: Params) {
         ]
       : []),
     {
-      q: `Vale esperar a Black Friday para comprar ${guide.art === "a" ? "uma" : "um"} ${guide.noun}?`,
+      q: `Vale a pena comprar ${guide.art === "a" ? "uma" : "um"} ${guide.noun} agora ou esperar uma promoção?`,
       a: `${deals.length ? `${deals.length} ${deals.length === 1 ? "opção já está" : "opções já estão"} abaixo da média hoje. ` : ""}${inflated.length ? `${inflated.length} ${inflated.length === 1 ? "anúncio mostra" : "anúncios mostram"} desconto maior do que o real. ` : ""}Se não tiver pressa, acompanhe o histórico de cada produto: uma queda real aparece aqui no mesmo dia.`,
     },
     ...(guide.extraFaq || []),

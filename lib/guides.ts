@@ -204,7 +204,7 @@ export const GUIDES: Guide[] = [
     range: "até R$ 300",
     art: "o",
     intro:
-      "Ideias de presente de Natal até R$ 300 entre os produtos que acompanhamos: fones, caixinhas de som, smartwatch, Fire TV Stick, aparadores e mais. Do mais barato ao mais caro hoje, com a média recente de cada um, para você ver se o preço da Black Friday vale a pena antes de comprar.",
+      "Ideias de presente de Natal até R$ 300 entre os produtos que acompanhamos: fones, caixinhas de som, smartwatch, Fire TV Stick, aparadores e mais. Do mais barato ao mais caro hoje, com a média recente de cada um, para você ver se o preço vale a pena antes de comprar.",
     match: (p) => price(p) <= 300,
     until: "2026-12-25",
   },
@@ -215,7 +215,7 @@ export const GUIDES: Guide[] = [
     range: "de R$ 300 a R$ 500",
     art: "o",
     intro:
-      "Presentes de Natal entre R$ 300 e R$ 500: Alexa, controles de videogame, air fryer, cafeteiras de cápsula e outros. Comprar na Black Friday costuma sair mais barato que em dezembro; o histórico de cada produto mostra se a queda é real.",
+      "Presentes de Natal entre R$ 300 e R$ 500: Alexa, controles de videogame, air fryer, cafeteiras de cápsula e outros. O histórico de cada produto mostra se o preço de hoje é bom ou se o desconto é só de fachada.",
     match: (p) => price(p) > 300 && price(p) <= 500,
     until: "2026-12-25",
   },

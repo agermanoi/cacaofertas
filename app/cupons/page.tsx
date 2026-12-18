@@ -76,7 +76,7 @@ export default async function Cupons() {
       </header>
 
       {!coupons.length ? (
-        <p className="empty">Nenhum cupom válido agora. Volte mais perto da Black Friday: novos cupons entram todos os dias.</p>
+        <p className="empty">Nenhum cupom válido agora. Volte em breve: novos cupons entram todos os dias.</p>
       ) : null}
 
       {highlights.length ? (
